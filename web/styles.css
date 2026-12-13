@@ -113,3 +113,45 @@ body {
 
 /* el texto que redacto el LLM */
 .badge--llm { background: #dbeafe; color: #1d4ed8; }
+
+/* --- EFT: pestanas, panel del caso y vista de metricas --- */
+
+/* El chat es angosto a proposito; los tableros necesitan mas ancho */
+.chat--ancho { max-width: 760px; }
+
+.tabs { display: flex; border-bottom: 1px solid var(--borde); background: #fff; }
+.tab {
+  flex: 1; padding: 10px 8px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 13px; color: var(--gris); border-bottom: 2px solid transparent;
+}
+.tab--activa { color: var(--acento); border-bottom-color: var(--acento); font-weight: 600; }
+
+.vista { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.vista--oculta { display: none; }
+
+.tablero { flex: 1; overflow-y: auto; padding: 18px; background: #f8fafc; font-size: 14px; }
+.tablero__titulo { margin: 0; font-size: 16px; }
+.tablero__sub { margin: 2px 0 14px; font-size: 12px; color: var(--gris); }
+.tablero__h3 { margin: 18px 0 8px; font-size: 13px; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
+.tablero__pie { margin-top: 18px; font-size: 12px; color: var(--gris); line-height: 1.5; }
+
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.dato { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.dato__titulo { font-size: 11px; color: var(--gris); }
+.dato__valor { font-size: 19px; }
+.dato__nota { font-size: 11px; color: var(--gris); }
+
+.barras { display: flex; flex-direction: column; gap: 6px; }
+.barra { display: grid; grid-template-columns: 110px 1fr 46px; align-items: center; gap: 8px; font-size: 12px; }
+.barra__etq { color: var(--gris); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barra__linea { background: var(--borde); border-radius: 999px; height: 8px; overflow: hidden; }
+.barra__linea i { display: block; height: 100%; background: var(--acento); }
+.barra__val { text-align: right; }
+
+.sems { display: flex; flex-wrap: wrap; gap: 8px; }
+.sem { padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+.sem--ok   { background: #dcfce7; color: #15803d; }
+.sem--mal  { background: #fee2e2; color: #b91c1c; }
+.sem--gris { background: #e5e7eb; color: #4b5563; }
+
+.aviso { color: var(--gris); font-size: 13px; }
