@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="chat">
+  <main class="chat" id="caja">
     <header class="chat__head">
       <div class="dot"></div>
       <div>
@@ -15,6 +15,14 @@
         <p>Asistente de atención · Andesnet</p>
       </div>
     </header>
+
+    <!-- Tres vistas: la conversación, el panel de resultados del caso y las
+         métricas del sistema. Las dos últimas se alimentan de /api/metricas. -->
+    <nav class="tabs" id="tabs">
+      <button class="tab tab--activa" data-vista="chat">Chat</button>
+      <button class="tab" data-vista="panel">Panel</button>
+      <button class="tab" data-vista="metricas">Métricas</button>
+    </nav>
 
     <!-- La API exige la cabecera X-API-Key desde EP3. Se guarda en el navegador
          para no escribirla en cada mensaje; no se envía a ninguna otra parte. -->
@@ -24,18 +32,35 @@
              placeholder="X-API-Key" aria-label="Clave de API">
     </div>
 
-    <section id="mensajes" class="chat__msgs" aria-live="polite">
-      <div class="msg msg--bot">
-        <p>Hola, soy ANDA. Puedo ayudarte con tu cuenta, fallas, planes y visitas técnicas. ¿En qué estás?</p>
-        <span class="meta">Hablas con un asistente automatizado</span>
+    <!-- Vista 1: la conversación -->
+    <section id="vista-chat" class="vista">
+      <div id="mensajes" class="chat__msgs" aria-live="polite">
+        <div class="msg msg--bot">
+          <p>Hola, soy ANDA. Puedo ayudarte con tu cuenta, fallas, planes y visitas técnicas. ¿En qué estás?</p>
+          <span class="meta">Hablas con un asistente automatizado</span>
+        </div>
+      </div>
+
+      <form id="forma" class="chat__input">
+        <input id="texto" type="text" autocomplete="off" maxlength="2000"
+               placeholder="Escribe tu mensaje…" aria-label="Mensaje">
+        <button id="enviar" type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <!-- Vista 2: resultados del caso (RF10: qué resolvió el asistente) -->
+    <section id="vista-panel" class="vista vista--oculta">
+      <div class="tablero" id="tablero-caso">
+        <p class="aviso">Escribe la clave de API para ver el panel.</p>
       </div>
     </section>
 
-    <form id="forma" class="chat__input">
-      <input id="texto" type="text" autocomplete="off" maxlength="2000"
-             placeholder="Escribe tu mensaje…" aria-label="Mensaje">
-      <button id="enviar" type="submit">Enviar</button>
-    </form>
+    <!-- Vista 3: métricas de uso y disponibilidad (EFT 2.3) -->
+    <section id="vista-metricas" class="vista vista--oculta">
+      <div class="tablero" id="tablero-metricas">
+        <p class="aviso">Escribe la clave de API para ver las métricas.</p>
+      </div>
+    </section>
   </main>
 
   <script src="app.js"></script>
